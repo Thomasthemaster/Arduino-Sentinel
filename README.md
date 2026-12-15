@@ -16,6 +16,22 @@ The I2C LCD prompts for a PIN, in which the user types in a 4-digit PIN in the k
 - Lockdown/anti-breach system
 - Ability to clear using "*" on the keypad
 - Lockdown time escalation
+- Dual Verification Methods: PIN + Keycard
+
+---
+
+## ⚙️ Setup Instructions
+
+1. Install the Arduino IDE.
+2. Install the **Servo** library (version 1.3.0 used).
+3. Install the **LiquidCrystal_I2C** library (version 2.0.0 used).
+4. Install the **Keypad** library (version 3.1.1 used).
+5. Install the **MFRC522** library (version 1.4.12 used).
+6. Connect the components according to the wiring diagram (or the simulation) and pinout table.
+7. Open `Arduino_Sentinel.ino`.
+8. Select Arduino Nano (or other, but you'd have to change the wiring for the pins as SPI pins vary across microcontrollers) as the board and upload the sketch.
+
+Make sure the required libraries are installed before compiling.
 
 ---
 
@@ -27,7 +43,40 @@ Below is the wiring diagram for the project:
 
 ![Wiring Diagram](Arduino_Sentinel.png)
 
-**Note: This wiring diagram was made in Wokwi. Since Wokwi doesn't have a Power MB V2, the wiring diagram is an approximation of the physical build but retains the correct wiring and functionality.**
+A Wire Pinout Table has been also been made for ease of creating this project yourself:
+## 🔌 Wiring Pinout
+
+| Component | Arduino Nano Pin | Notes |
+| :--- | :--- | :--- |
+| RFID-RC522 {MFRC522 Chip} `SDA` | `A2` | Connection |
+| RFID-RC522 {MFRC522 Chip} `SCK` | `D13` | SPI Connection |
+| RFID-RC522 {MFRC522 Chip} `MOSI` | `D11` | SPI Connection |
+| RFID-RC522 {MFRC522 Chip} `MISO` | `D12` | SPI Connection |
+| RFID-RC522 {MFRC522 Chip} `IRQ` | `Not Connected` | Leave Disconnected |
+| RFID-RC522 {MFRC522 Chip} `GND` | `Ground` | GND |
+| RFID-RC522 {MFRC522 Chip} `RST` | `A1` | Connection |
+| RFID-RC522 {MFRC522 Chip} `3.3V` | `3V3` | Power |
+| I2C LCD `GND` | `GND` | Ground |
+| I2C LCD `VCC` | `5V` | Power |
+| I2C LCD `SDA` | `A4` | I2C Connection |
+| I2C LCD `SCL` | `A5` | I2C Connection |
+| Red LED Anode `+` | `D0` | Connect through 220Ω resistor |
+| Red LED Cathode `-` | `GND` | Ground |
+| Green LED Anode `+` | `D1` | Connect through 220Ω resistor |
+| Green LED Cathode `-` | `GND` | Ground |
+| Keypad Pin 1 | `D9` | Connection |
+| Keypad Pin 2 | `D8` | Connection |
+| Keypad Pin 3 | `D7` | Connection |
+| Keypad Pin 4 | `D6` | Connection |
+| Keypad Pin 5 | `D5` | Connection |
+| Keypad Pin 6 | `D4` | Connection |
+| Keypad Pin 7 | `D3` | Connection |
+| Keypad Pin 8 | `D2` | Connection |
+| Servo `+` | `5V` | Power |
+| Servo `-` | `GND` | Ground |
+| Servo Signal `SIG` | `D10` | Connection |
+| Passive Buzzer `+` | `A3` | Connection |
+| Passive Buzzer `-` | `GND` | Ground |
 
 ### Schematic
 
@@ -76,6 +125,7 @@ Watch the project in action + an explanation of the build:
 - Resistors
 - I2C LCD
 - 4x4 Membrane Switch (Keypad)
+- RFID-RC522 {MFRC522 Chip}
 - Servo
 - Power MB V2 + 9V Battery
 - Jumper wires
