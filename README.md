@@ -1,15 +1,15 @@
 # Arduino Sentinel
-A mini lock system that can be used on doors, gates, etc. using pin verification (keypad) with an I2C LCD to display information.
+A lock system that can be used on doors, gates, etc. with dual verification methods: PIN (keypad) & RFID (keycard) with an I2C LCD to display information along with LEDs and a Passive Buzzer for effects.
 
 ---
 
 ## 🚀 How It Works
 
-The I2C LCD prompts for a PIN, in which the user types in a 4-digit PIN in the keypad. The Arduino then checks it against the verified pin. If the pin entered is correct, the Servo will turn to the unlocked position for a short period of time. If the pin entered is incorrect, the Servo will stay in the locked position, and that incorrect try will be logged. If a user reaches or exceeds the maximum number of tries available, the system will undergo a lockdown. The user must wait until the lockdown finishes. The length of the lockdown entirely depends on the amount of lockdowns in the past. 
+The I2C LCD prompts for a PIN/keycard scan, in which the user can type in a 4-digit PIN in the keypad or scan their keycard. If the user types in a 4-digit PIN, the Arduino then checks it against the verified pin. If the user scans their keycard, the RFID Reader checks it against the authorized UID (Unique ID). If the pin entered is correct or keycard is authorized, the Servo will turn to the unlocked position for a short period of time. If the pin entered is incorrect or keycard is unauthorized, the Servo will stay in the locked position, and that incorrect try will be logged. If a user reaches or exceeds the maximum number of tries available, the system will undergo a lockdown. The user must wait until the lockdown finishes. The length of the lockdown entirely depends on the amount of lockdowns in the past. 
 
 ### Hardware
 - **Development Board:** Arduino Nano
-- **Main Component(s):** 4x4 Membrane Switch (Keypad) + I2C LCD
+- **Main Component(s):** 4x4 Membrane Switch (Keypad) + RFID-RC522 {MFRC522 Chip} + I2C LCD
 - **Software:** Arduino IDE
 
 ### Cool Features
