@@ -102,7 +102,7 @@ See the project (may have some issues viewing it on desktop):
 
 Watch the project in action + an explanation of the build:
 
-[▶ Watch the Video](YOUTUBE_LINK_NOT_READY)
+[▶ Watch the Video](https://www.youtube.com/watch?v=BUZ7ee5yjA0)
 
 ---
 
